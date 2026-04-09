@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller Web - Final</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="main-header">
+        <h1 class="page-title">Navegador de Contenido</h1>
+        
+        <div class="central-controls">
+            <img src="https://media1.tenor.com/m/N09K3IQDARYAAAAC/smiling-friends-smiling-friends-vanish.gif" alt="gif" class="welcome-gif">
+            
+            <div class="nav-buttons">
+                <button id="btn-perfil" data-target="perfil.html">Cargar Perfil (Pág 2)</button>
+                <button id="btn-calculadora" data-target="actividad.html">Cargar Calculadora (Pág 3)</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-container">
+        <iframe id="main-frame" name="main-frame" title="Visualizador" class="frame-viewer"></iframe>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

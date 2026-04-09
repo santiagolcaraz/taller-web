@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Estilos específicos para la calculadora de toda la vida */
+        .calculator-wrapper {
+            width: 300px;
+            background: #2d3436;
+            padding: 25px;
+            border-radius: 20px;
+            margin: auto;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .display-screen {
+            background: #dfe6e9;
+            color: #2d3436;
+            height: 60px;
+            text-align: right;
+            padding: 10px 20px;
+            font-size: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .buttons-grid button {
+            padding: 18px;
+            font-size: 1.3rem;
+            border-radius: 10px;
+            background: #636e72;
+            transition: all 0.2s;
+            color: white;
+        }
+
+        .buttons-grid button:hover {
+            transform: scale(1.05);
+            background: #808e92;
+        }
+
+        .btn-op { background: #fd9644 !important; }
+        .btn-op:hover { background: #ffb17c !important; }
+        
+        .btn-eq { background: #2563eb !important; grid-column: span 1; grid-row: span 2; }
+        .btn-eq:hover { background: #00b0ff !important; }
+        
+        .btn-clear { background: #eb4d4b !important; }
+        .btn-clear:hover { background: #ff7979 !important; }
+        
+        .btn-zero { grid-column: span 1; }
+    </style>
+</head>
+<body class="iframe-body">
+    <div class="calculator-wrapper">
+        <div class="display-screen" id="display">0</div>
+        <div class="buttons-grid">
+            <button class="btn-clear" onclick="limpiar()">C</button>
+            <button class="btn-op" onclick="num('/')">÷</button>
+            <button class="btn-op" onclick="num('*')">×</button>
+            <button class="btn-op" onclick="num('-')">-</button>
+            
+            <button onclick="num('7')">7</button>
+            <button onclick="num('8')">8</button>
+            <button onclick="num('9')">9</button>
+            <button class="btn-op" onclick="num('+')">+</button>
+            
+            <button onclick="num('4')">4</button>
+            <button onclick="num('5')">5</button>
+            <button onclick="num('6')">6</button>
+            
+            <button onclick="num('1')">1</button>
+            <button onclick="num('2')">2</button>
+            <button onclick="num('3')">3</button>
+            <button class="btn-eq" onclick="calcular()">=</button>
+            
+            <button class="btn-zero" onclick="num('0')">0</button>
+            <button onclick="num('.')">.</button>
+        </div>
+    </div>
+
+    <script>
+        let pantalla = document.getElementById('display');
+        let operacion = "";
+
+        const num = (n) => {
+            if(operacion === "0") operacion = "";
+            operacion += n;
+            pantalla.innerText = operacion;
+        };
+
+        const limpiar = () => {
+            operacion = "";
+            pantalla.innerText = "0";
+        };
+
+        const calcular = () => {
+            try {
+                const resultado = eval(operacion);
+                pantalla.innerText = resultado;
+                operacion = resultado.toString();
+            } catch {
+                pantalla.innerText = "Error";
+                operacion = "";
+            }
+        };
+    </script>
+</body>
+</html>

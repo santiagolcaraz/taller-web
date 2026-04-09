@@ -1,0 +1,127 @@
+/* Variables de diseño */
+:root {
+    --bg-dark: #121212;
+    --bg-card: #1f1f1f;
+    --text-primary: #e0e0e0;
+    --primary: #2979ff;
+    --primary-hover: #00b0ff;
+    --shadow-soft: 0 4px 6px rgba(0,0,0,0.3);
+    --shadow-heavy: 0 8px 16px rgba(0,0,0,0.5);
+    --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    background-color: var(--bg-dark); 
+    color: var(--text-primary); 
+    margin: 0; 
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Encabezado Principal */
+.main-header {
+    background-color: var(--bg-card);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: var(--shadow-heavy);
+    z-index: 10;
+}
+
+.page-title {
+    font-size: 1.8rem;
+    margin: 0 0 25px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+/* Contenedor centralizado para GIF y Botones */
+.central-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.welcome-gif {
+    width: 250px; /* Tamaño controlado del GIF */
+    height: auto;
+    border-radius: 15px;
+    box-shadow: var(--shadow-soft);
+    object-fit: cover;
+}
+
+.nav-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Estilo moderno para los botones */
+button { 
+    padding: 12px 28px; 
+    border: none; 
+    border-radius: 8px; 
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease; 
+    background-color: var(--primary); 
+    color: white;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+button:hover { 
+    background-color: var(--primary-hover);
+    transform: translateY(-2px); 
+    box-shadow: 0 5px 15px rgba(41,121,255,0.4); 
+}
+
+/* Área de contenido principal (Iframe) */
+.content-container {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+}
+
+/* CORRECCIÓN DE IFRAME: Control absoluto de tamaño y visualización */
+.frame-viewer {
+    width: 100%;
+    max-width: 900px; /* Ancho máximo para el iframe */
+    height: calc(100vh - 400px); /* Altura dinámica restando el header */
+    min-height: 500px; /* Altura mínima para asegurar visibilidad */
+    border: 2px solid #333; /* Borde sutil para delimitar */
+    border-radius: 15px;
+    background-color: #ffffff; /* Fondo blanco para las subpáginas */
+    box-shadow: var(--shadow-heavy);
+    margin-bottom: 20px;
+}
+
+/* Estilos de utilidad para las subpáginas (para que se carguen correctamente) */
+.iframe-body {
+    background-color: #ffffff;
+    color: #121212;
+    padding: 30px;
+    height: 100%;
+    overflow-y: auto; /* Permitir scroll vertical dentro del iframe */
+}
+
+.profile-card {
+    text-align: center;
+    border: 1px solid #eee;
+    padding: 20px;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.profile-img {
+    width: 100px; height: 100px; border-radius: 50%; object-fit: cover; border: 3px solid #ddd;
+}
